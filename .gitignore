@@ -1,0 +1,58 @@
+# =========================
+# 1. Environment & Secrets
+# =========================
+.env
+
+# =========================
+# 2. Maven Build & Output Files (Scoped to app & general)
+# =========================
+app/target/
+app/pom.xml.tag
+app/pom.xml.releaseBackup
+app/pom.xml.versionsBackup
+app/pom.xml.next
+app/release.properties
+app/dependency-reduced-pom.xml
+app/buildNumber.properties
+
+# Maven Wrapper Jar (Optional: uncomment if you want to ignore it)
+# app/.mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# 3. IDE Configurations (IntelliJ, Eclipse/STS, NetBeans, VS Code)
+# =========================
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse / Spring Tool Suite (STS)
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# VS Code
+.vscode/
+
+# =========================
+# 4. OS Specific Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
