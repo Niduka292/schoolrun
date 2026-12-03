@@ -42,6 +42,7 @@ export function PassengerDashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Profile form state
+  const [studentName, setStudentName] = useState('');
   const [schoolId, setSchoolId] = useState<string>('');
   const [grade, setGrade] = useState('');
   const [pickupAddress, setPickupAddress] = useState('');
@@ -86,6 +87,7 @@ export function PassengerDashboardPage() {
       if (prof) {
         setProfile(prof);
         setProfileMissing(false);
+        setStudentName(prof.studentName || '');
         setSchoolId(String(prof.schoolId));
         setGrade(prof.grade);
         setPickupAddress(prof.pickupAddress);
@@ -135,6 +137,7 @@ export function PassengerDashboardPage() {
     setError(null);
     try {
       const saved = await passengersApi.upsertMyProfile({
+        studentName: studentName.trim(),
         schoolId: Number(schoolId),
         grade,
         pickupAddress,
@@ -203,6 +206,7 @@ export function PassengerDashboardPage() {
                     : 'Not assigned to a vehicle yet'}
                 </div>
                 <div className="text-xs text-slate-300 mt-0.5">
+                  {profile.studentName ? `${profile.studentName} · ` : ''}
                   {profile.schoolName} · Grade {profile.grade}
                 </div>
               </div>
@@ -369,6 +373,17 @@ export function PassengerDashboardPage() {
             </div>
 
             <form onSubmit={handleSaveProfile} className="space-y-4">
+              <div>
+                <label className={labelClass}>Student Full Name</label>
+                <input
+                  required
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  placeholder="e.g. Sithum Perera (shown to van owner & driver)"
+                  className={inputClass}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>School</label>

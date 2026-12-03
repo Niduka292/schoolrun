@@ -253,6 +253,7 @@ export interface VehicleDailyTravelStatusResponse {
 export interface PassengerProfileResponse {
   passengerId: number;
   studentCode: string;
+  studentName: string | null;
   userId: number;
   firstName: string;
   lastName: string;
@@ -269,6 +270,7 @@ export interface PassengerProfileResponse {
 }
 
 export interface UpsertPassengerProfileRequest {
+  studentName?: string;
   schoolId: number;
   grade: string;
   pickupAddress: string;

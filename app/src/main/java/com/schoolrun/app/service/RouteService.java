@@ -262,7 +262,7 @@ public class RouteService {
                 StopType stopType = tripType == TripType.MORNING
                         ? StopType.PASSENGER_PICKUP
                         : StopType.PASSENGER_DROPOFF;
-                String name = p.getUser().getFirstName() + " " + p.getUser().getLastName();
+                String name = p.getDisplayName();
                 proposedStops.add(new RouteStopResponse(
                         null, seq++, stopType,
                         p.getPassengerId(), name, null, null,
@@ -623,7 +623,7 @@ public class RouteService {
     private RouteStopResponse toRouteStopResponse(RouteStop stop, int sequenceNumber) {
         Long passengerId = stop.getPassenger() != null ? stop.getPassenger().getPassengerId() : null;
         String passengerName = stop.getPassenger() != null
-                ? stop.getPassenger().getUser().getFirstName() + " " + stop.getPassenger().getUser().getLastName()
+                ? stop.getPassenger().getDisplayName()
                 : null;
         Long schoolId = stop.getSchool() != null ? stop.getSchool().getSchoolId() : null;
         String schoolName = stop.getSchool() != null ? stop.getSchool().getName() : null;

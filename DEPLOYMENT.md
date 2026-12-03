@@ -24,9 +24,9 @@ Follow these 3 steps in order after pushing your latest code to GitHub.
    - **Instance Type**: `Free`
    - **Health Check Path**: `/api/v1/health`
 3. Add these **Environment Variables**:
-   - `DB_URL` = `jdbc:postgresql://<your-neon-host>/neondb?sslmode=require`
-   - `DB_USER` = `<your-neon-user>`
-   - `DB_PASS` = `<your-neon-password>`
+   - `SCHOOLRUN_DB_URL` = `jdbc:postgresql://<your-neon-host>/neondb?sslmode=require`
+   - `SCHOOLRUN_DB_USER` = `<your-neon-user>`
+   - `SCHOOLRUN_DB_PASS` = `<your-neon-password>`
    - `JWT_SECRET` = any random 32+ character string
    - `CORS_ALLOWED_ORIGINS` = `https://*.pages.dev,http://localhost:3000` (later narrow `https://*.pages.dev` to your exact Cloudflare Pages URL, e.g. `https://schoolrun.pages.dev`)
    - `JPA_DDL_AUTO` = `update` (auto-creates all tables on a fresh Neon DB)

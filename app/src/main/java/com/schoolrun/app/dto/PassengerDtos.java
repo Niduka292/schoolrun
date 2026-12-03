@@ -16,6 +16,7 @@ public final class PassengerDtos {
     public record PassengerProfileResponse(
             Long passengerId,
             String studentCode,
+            String studentName,
             Long userId,
             String firstName,
             String lastName,
@@ -33,6 +34,7 @@ public final class PassengerDtos {
     }
 
     public record UpsertPassengerProfileRequest(
+            @Size(max = 150) String studentName,
             @NotNull Long schoolId,
             @NotBlank @Size(max = 30) String grade,
             @NotBlank String pickupAddress,
@@ -41,6 +43,17 @@ public final class PassengerDtos {
             Boolean defaultMorningTravel,
             Boolean defaultAfternoonTravel
     ) {
+        public UpsertPassengerProfileRequest(
+                Long schoolId,
+                String grade,
+                String pickupAddress,
+                BigDecimal pickupLatitude,
+                BigDecimal pickupLongitude,
+                Boolean defaultMorningTravel,
+                Boolean defaultAfternoonTravel
+        ) {
+            this(null, schoolId, grade, pickupAddress, pickupLatitude, pickupLongitude, defaultMorningTravel, defaultAfternoonTravel);
+        }
     }
 
     public record DailyTravelStatusResponse(

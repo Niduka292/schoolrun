@@ -98,6 +98,10 @@ public class PassengerService {
             profile.setStudentCode(generateUniqueStudentCode());
         }
 
+        if (request.studentName() != null) {
+            String trimmedStudentName = request.studentName().trim();
+            profile.setStudentName(trimmedStudentName.isBlank() ? null : trimmedStudentName);
+        }
         profile.setSchool(school);
         profile.setGrade(request.grade().trim());
         profile.setPickupAddress(request.pickupAddress().trim());
@@ -248,6 +252,7 @@ public class PassengerService {
         return new PassengerProfileResponse(
                 profile.getPassengerId(),
                 profile.getStudentCode(),
+                profile.getStudentName(),
                 profile.getUser().getUserId(),
                 profile.getUser().getFirstName(),
                 profile.getUser().getLastName(),

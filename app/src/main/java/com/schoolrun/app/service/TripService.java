@@ -333,7 +333,7 @@ public class TripService {
                 uniquePassengers.put(passenger.getPassengerId(), passenger);
                 if (lat == null) lat = passenger.getPickupLatitude();
                 if (lon == null) lon = passenger.getPickupLongitude();
-                label = passenger.getUser().getFirstName() + " " + passenger.getUser().getLastName();
+                label = passenger.getDisplayName();
             }
 
             if (stop.schoolId() != null) {
@@ -449,7 +449,7 @@ public class TripService {
                 s.getStopType(),
                 s.getPassenger() != null ? s.getPassenger().getPassengerId() : null,
                 s.getPassenger() != null
-                        ? s.getPassenger().getUser().getFirstName() + " " + s.getPassenger().getUser().getLastName()
+                        ? s.getPassenger().getDisplayName()
                         : null,
                 s.getSchool() != null ? s.getSchool().getSchoolId() : null,
                 s.getSchool() != null ? s.getSchool().getName() : null,
@@ -468,7 +468,7 @@ public class TripService {
         return new TripPassengerResponse(
                 tp.getTripPassengerId(),
                 p.getPassengerId(),
-                p.getUser().getFirstName() + " " + p.getUser().getLastName(),
+                p.getDisplayName(),
                 p.getSchool().getName(),
                 tp.getTravelStatus(),
                 tp.getPickupTime(),

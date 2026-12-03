@@ -400,7 +400,7 @@ public class VehicleService {
             boolean afternoon = saved != null ? saved.isAfternoonTravel() : p.isDefaultAfternoonTravel();
             return new VehicleDailyTravelStatusResponse(
                     p.getPassengerId(),
-                    p.getUser().getFirstName() + " " + p.getUser().getLastName(),
+                    p.getDisplayName(),
                     p.getGrade(),
                     p.getSchool().getSchoolId(),
                     p.getSchool().getName(),
@@ -552,7 +552,7 @@ public class VehicleService {
                 vp.getVehicle().getVehicleId(),
                 p.getPassengerId(),
                 p.getStudentCode(),
-                p.getUser().getFirstName() + " " + p.getUser().getLastName(),
+                p.getDisplayName(),
                 p.getUser().getPhoneNumber(),
                 p.getSchool().getSchoolId(),
                 p.getSchool().getName(),

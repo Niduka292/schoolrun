@@ -21,6 +21,10 @@ public class PassengerProfile extends BaseEntity {
     @Column(name = "student_code", nullable = false, unique = true, length = 16)
     private String studentCode;
 
+    @Size(max = 150)
+    @Column(name = "student_name", length = 150)
+    private String studentName;
+
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
@@ -49,4 +53,14 @@ public class PassengerProfile extends BaseEntity {
 
     @Column(nullable = false)
     private boolean defaultAfternoonTravel = true;
+
+    public String getDisplayName() {
+        if (studentName != null && !studentName.isBlank()) {
+            return studentName.trim();
+        }
+        if (user != null) {
+            return (user.getFirstName() + " " + user.getLastName()).trim();
+        }
+        return "Student #" + passengerId;
+    }
 }

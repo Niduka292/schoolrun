@@ -7,11 +7,11 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/health
     envVars:
-      - key: DB_URL
+      - key: SCHOOLRUN_DB_URL
         sync: false
-      - key: DB_USER
+      - key: SCHOOLRUN_DB_USER
         sync: false
-      - key: DB_PASS
+      - key: SCHOOLRUN_DB_PASS
         sync: false
       - key: JWT_SECRET
         generateValue: true
