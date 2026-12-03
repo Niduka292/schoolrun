@@ -18,6 +18,9 @@ public class PassengerProfile extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long passengerId;
 
+    @Column(name = "student_code", nullable = false, unique = true, length = 16)
+    private String studentCode;
+
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;

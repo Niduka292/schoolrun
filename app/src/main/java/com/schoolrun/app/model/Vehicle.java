@@ -59,5 +59,14 @@ public class Vehicle extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private VehicleStatus status;
+
+    @Column(name = "start_address", length = 255)
+    private String startAddress;
+
+    @Column(name = "start_latitude", precision = 10, scale = 7)
+    private BigDecimal startLatitude;
+
+    @Column(name = "start_longitude", precision = 10, scale = 7)
+    private BigDecimal startLongitude;
 }
 

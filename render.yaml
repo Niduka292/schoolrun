@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: schoolrun-backend
+    runtime: docker
+    plan: free
+    rootDir: app
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://*.pages.dev,http://localhost:3000
+      - key: JPA_DDL_AUTO
+        value: update
+      - key: APP_FLYWAY_ENABLED
+        value: "false"
+      - key: JPA_SHOW_SQL
+        value: "false"
